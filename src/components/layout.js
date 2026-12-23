@@ -25,6 +25,14 @@ const StyledGrain = styled.div`
 const Layout = ({ children, location }) => {
   const isHome = location.pathname === '/';
   const [isLoading, setIsLoading] = useState(isHome);
+  // False during the static build and the first client render. While it's false,
+  // the home page renders its content (hidden) under the loader, so the built HTML
+  // carries the real text for crawlers, link-preview bots and visitors without JS.
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   // Sets target="_blank" rel="noopener noreferrer" on external links
   const handleExternalLinks = () => {
@@ -58,6 +66,19 @@ const Layout = ({ children, location }) => {
     handleExternalLinks();
   }, [isLoading]);
 
+  const content = (
+    <StyledContent>
+      <Nav isHome={isHome} />
+      <Social isHome={isHome} />
+      <Email isHome={isHome} />
+
+      <div id="content">
+        {children}
+        <Footer />
+      </div>
+    </StyledContent>
+  );
+
   return (
     <>
       <Head />
@@ -72,18 +93,16 @@ const Layout = ({ children, location }) => {
           </a>
 
           {isLoading && isHome ? (
-            <Loader finishLoading={() => setIsLoading(false)} />
+            <>
+              <Loader finishLoading={() => setIsLoading(false)} />
+              {!hasMounted && (
+                <div className="prerendered-content" style={{ visibility: 'hidden' }}>
+                  {content}
+                </div>
+              )}
+            </>
           ) : (
-            <StyledContent>
-              <Nav isHome={isHome} />
-              <Social isHome={isHome} />
-              <Email isHome={isHome} />
-
-              <div id="content">
-                {children}
-                <Footer />
-              </div>
-            </StyledContent>
+            content
           )}
         </ThemeProvider>
       </div>

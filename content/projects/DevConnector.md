@@ -8,8 +8,8 @@ tech:
   - MongoDB
   - Express.js
   - Node.js
-company: 'Freelancer'
-showInProjects: true
+company: 'Udemy course'
+showInProjects: false
 ---
 
 As part of the Udemy MERN Course I created the Dev Connector platform.
