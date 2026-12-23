@@ -2,10 +2,10 @@ const config = require('./src/config');
 
 module.exports = {
   siteMetadata: {
-    title: 'Luis Serpa Pinto',
+    title: 'Luís Serpa Pinto · Full Stack Developer',
     description:
-      'Luis Serpa Pinto is a Frontend developer focused on crafting outstanding digital experiences.',
-    siteUrl: 'https://serpapinto.com', // No trailing slash allowed!
+      'Luís Serpa Pinto is a full stack developer with 10+ years building for the web: React, Node.js, PHP/Laravel and SQL, plus agentic AI.',
+    siteUrl: 'https://serpapinto.pt', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '',
   },

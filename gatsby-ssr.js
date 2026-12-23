@@ -20,7 +20,19 @@ const setThemeScript = `
 })();
 `;
 
-exports.onRenderBody = ({ setPreBodyComponents }) => {
+// Without JavaScript the loader never finishes: hide it and show the prerendered
+// page content instead (see layout.js).
+const noScriptCss =
+  '.loader{display:none!important}body.hidden{overflow:auto!important}.prerendered-content{visibility:visible!important}';
+
+exports.onRenderBody = ({ setHeadComponents, setPreBodyComponents }) => {
+  setHeadComponents([
+    React.createElement(
+      'noscript',
+      { key: 'noscript-show-content' },
+      React.createElement('style', { dangerouslySetInnerHTML: { __html: noScriptCss } }),
+    ),
+  ]);
   setPreBodyComponents([
     React.createElement('script', {
       key: 'theme-no-flash',

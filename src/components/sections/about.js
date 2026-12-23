@@ -125,14 +125,18 @@ const About = () => {
   }, []);
 
   const skills = [
-    'React',
-    'JavaScript (ES6+)',
-    'CSS/SASS',
-    'Git',
-    'HubSpot',
     'Claude Code',
+    'Agentic AI & evals',
+    'JavaScript (ES6+)',
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Node.js',
+    'PHP / Laravel',
+    'SQL (MySQL, PL/SQL)',
+    'Supabase / Firebase',
+    'HubSpot',
     'n8n',
-    'Agentic AI',
   ];
 
   return (
@@ -143,48 +147,41 @@ const About = () => {
       <div className="inner">
         <StyledText>
           <div>
+            <p>{about.intro}</p>
             <p>
-              {about.p1a}
-              <a href="https://www.ismai.pt/pt" target="_blank">{about.p1Ismai}</a>
-              {about.p1b}
+              {about.aiA}
+              <strong>{about.aiStrong}</strong>
+              {about.aiB}
+              <a href="https://www.claude.com/product/claude-code" target="_blank">{about.aiLinkClaude}</a>
+              {about.aiC}
+              <a href="https://github.com/lulasp/HomeBaseApp" target="_blank">{about.aiLinkHome}</a>
+              {about.aiD}
+              <a href="https://n8n.io/" target="_blank">{about.aiLinkN8n}</a>
+              {about.aiE}
             </p>
-
             <p>
-              {about.p2a}
-              <a href="https://www.technologycatalogue.com/" target="_blank">{about.p2Link1}</a>
-              {about.p2b}
-              <a href="https://www.glintt.com/" target="_blank">{about.p2Link2}</a>
-              {about.p2c}
-              <a href="https://youlead.pt/" target="_blank">{about.p2Link3}</a>
-              {about.p2d}
+              {about.hermesA}
+              <a href="https://github.com/NousResearch/hermes-agent" target="_blank">{about.hermesLink}</a>
+              {about.hermesB}
+              <a href="https://github.com/lulasp/HomeBaseApp" target="_blank">{about.hermesLinkHome}</a>
+              {about.hermesC}
             </p>
-
             <p>
-              {about.p3a}
-              <a href="https://www.visma.com/" target="_blank">{about.p3Visma}</a>
-              {about.p3b}
+              {about.vismaA}
+              <a href="https://www.visma.com/" target="_blank">{about.vismaLink}</a>
+              {about.vismaB}
             </p>
-
             <p>
-              {about.p4a}
-              <strong>{about.p4Strong}</strong>
-              {about.p4b}
-              <a href="https://www.claude.com/product/claude-code" target="_blank">{about.p4Link1}</a>
-              {about.p4c}
-              <a href="https://github.com/lulasp/HomeBaseApp" target="_blank">{about.p4LinkHome}</a>
-              {about.p4c2}
-              <a href="https://n8n.io/" target="_blank">{about.p4Link2}</a>
-              {about.p4d}
+              {about.pastA}
+              <a href="https://youlead.pt/" target="_blank">{about.pastLinkYouLead}</a>
+              {about.pastB}
+              <a href="https://www.technologycatalogue.com/" target="_blank">{about.pastLinkTC}</a>
+              {about.pastC}
+              <a href="https://www.glintt.com/" target="_blank">{about.pastLinkGlintt}</a>
+              {about.pastD}
+              <a href="https://www.ismai.pt/pt" target="_blank">{about.pastLinkIsmai}</a>
+              {about.pastE}
             </p>
-
-            <p>
-              {about.p5a}
-              <a href="https://github.com/NousResearch/hermes-agent" target="_blank">{about.p5Link}</a>
-              {about.p5b}
-              <a href="https://github.com/lulasp/HomeBaseApp" target="_blank">{about.p5Link2}</a>
-              {about.p5c}
-            </p>
-
             <p>{about.skillsIntro}</p>
           </div>
 

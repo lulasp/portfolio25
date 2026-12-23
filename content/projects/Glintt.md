@@ -4,6 +4,8 @@ title: 'Glintt'
 external: 'https://www.glintt.com'
 tech:
   - PL/SQL
+  - Oracle
+  - Oracle Forms
 company: 'Glintt'
 showInProjects: true
 ---
